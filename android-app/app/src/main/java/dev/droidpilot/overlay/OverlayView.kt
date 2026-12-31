@@ -190,6 +190,7 @@ class OverlayView(context: Context) : View(context) {
     }
 
     private fun startLoop() {
+        if (visibility != VISIBLE) visibility = VISIBLE
         lastFrameMs = SystemClock.uptimeMillis()
         postInvalidateOnAnimation()
     }
@@ -221,7 +222,11 @@ class OverlayView(context: Context) : View(context) {
             cursorAlpha > 0.005f || targetCursorAlpha > 0f ||
             swipeTrailAlpha > 0.005f || ripples.isNotEmpty()
 
-        if (stillAnimating) postInvalidateOnAnimation()
+        if (stillAnimating) {
+            postInvalidateOnAnimation()
+        } else {
+            visibility = INVISIBLE
+        }
     }
 
     private fun drawEdgeGlow(canvas: Canvas) {

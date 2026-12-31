@@ -104,6 +104,7 @@ class OverlayService : Service() {
             enableGlow = prefs.getBoolean("glow", true)
             enableCursor = prefs.getBoolean("cursor", true)
             enablePill = prefs.getBoolean("pill", true)
+            visibility = android.view.View.INVISIBLE
         }
         val params = WindowManager.LayoutParams(
             WindowManager.LayoutParams.MATCH_PARENT,
@@ -116,6 +117,12 @@ class OverlayService : Service() {
             PixelFormat.TRANSLUCENT
         ).apply {
             gravity = Gravity.TOP or Gravity.START
+            alpha = if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.S) {
+                val im = getSystemService(android.hardware.input.InputManager::class.java)
+                ((im?.maximumObscuringOpacityForTouch ?: 0.8f) * 0.98f).coerceIn(0.1f, 0.78f)
+            } else {
+                0.78f
+            }
             if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.P) {
                 layoutInDisplayCutoutMode = WindowManager.LayoutParams.LAYOUT_IN_DISPLAY_CUTOUT_MODE_SHORT_EDGES
             }
