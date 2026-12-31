@@ -42,12 +42,23 @@ class MainActivity : Activity() {
             setPadding((24 * dp).toInt(), (44 * dp).toInt(), (24 * dp).toInt(), (32 * dp).toInt())
         }
 
-        col.addView(TextView(this).apply {
-            text = "✦ DroidPilot"
+        val header = LinearLayout(this).apply {
+            orientation = LinearLayout.HORIZONTAL
+            gravity = Gravity.CENTER_VERTICAL
+        }
+        header.addView(ImageView(this).apply {
+            setImageResource(R.mipmap.ic_launcher)
+            layoutParams = LinearLayout.LayoutParams((36 * dp).toInt(), (36 * dp).toInt()).apply {
+                marginEnd = (10 * dp).toInt()
+            }
+        })
+        header.addView(TextView(this).apply {
+            text = "DroidPilot"
             textSize = 28f
             setTextColor(Color.WHITE)
             typeface = Typeface.DEFAULT_BOLD
         })
+        col.addView(header)
 
         statusView = TextView(this).apply {
             textSize = 14f

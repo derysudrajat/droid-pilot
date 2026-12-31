@@ -1,6 +1,12 @@
 <div align="center">
 
-# ✦ DroidPilot
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/assets/social-preview-1280x640.png" />
+  <source media="(prefers-color-scheme: light)" srcset="docs/assets/banner-light-1280x640.png" />
+  <img alt="DroidPilot Banner" src="docs/assets/social-preview-1280x640.png" width="100%" />
+</picture>
+
+<br />
 
 **Live visual feedback overlay & zero-dependency MCP server for Android and Huawei HarmonyOS.**
 

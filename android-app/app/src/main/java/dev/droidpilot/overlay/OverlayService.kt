@@ -84,7 +84,7 @@ class OverlayService : Service() {
         val notif = Notification.Builder(this, CHANNEL_ID)
             .setContentTitle("DroidPilot Overlay Active")
             .setContentText("Listening on port $PORT")
-            .setSmallIcon(android.R.drawable.ic_dialog_info)
+            .setSmallIcon(R.drawable.ic_stat_droidpilot)
             .setContentIntent(openIntent)
             .setOngoing(true)
             .build()
