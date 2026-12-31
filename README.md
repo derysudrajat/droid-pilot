@@ -224,7 +224,6 @@ agy mcp add droid-pilot python3 /root/droid_pilot_mcp.py
 
 - [ ] Custom adaptive launcher icon & polished Control Panel UI (see [docs/DESIGN_BRIEF.md](docs/DESIGN_BRIEF.md))
 - [ ] PyPI package (`uvx droid-pilot-mcp`)
-- [ ] Optional headless auto-start trigger for Termux launcher scripts (`goagy`)
 - [ ] Cable-free `AccessibilityService` companion backend
 - [ ] Full Unicode / emoji text input support
 - [ ] Custom hex glow colors configurable via UI & `/glow`
